@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --color-river-bg: #1F1410;
+  --color-river-surface: #2B1C16;
+  --color-river-border: #4A3227;
+  --color-paper: #FBF3E4;
+  --color-paper-muted: #EFE2CA;
+  --color-ink: #2A1A12;
+  --color-ink-muted: #5C4336;
+  --color-samu: #D9A441;
+  --color-samu-hover: #E5B454;
+  --color-clay: #A8512F;
+  --color-leaf: #3F6B45;
+  --color-spoil: #A32E43;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #1F1410;
+    color: #FBF3E4;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a, input, select {
+    touch-action: manipulation;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 3px solid #D9A441;
+    outline-offset: 2px;
+  }
+}
+
+.teacher-scale {
+  font-size: 125%;
+}
+
+.teacher-scale .text-base {
+  font-size: 1.25rem;
+  line-height: 1.55;
+}
+
+.teacher-scale .text-sm {
+  font-size: 1.09375rem;
+  line-height: 1.45;
+}
+
+.teacher-scale .text-lg {
+  font-size: 1.4rem;
+  line-height: 1.4;
+}
+
+.teacher-scale .text-xl {
+  font-size: 1.56rem;
+  line-height: 1.3;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom accessible slider for mobile touch targets */
+input[type="range"].wadi-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 48px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].wadi-slider::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 4px;
+  background: #4A3227;
+}
+
+input[type="range"].wadi-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: #D9A441;
+  border: 3px solid #2A1A12;
+  margin-top: -10px;
+}
+
+input[type="range"].wadi-slider::-moz-range-track {
+  height: 8px;
+  border-radius: 4px;
+  background: #4A3227;
+}
+
+input[type="range"].wadi-slider::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: #D9A441;
+  border: 3px solid #2A1A12;
+}
+
+.paper-panel input[type="range"].wadi-slider::-webkit-slider-runnable-track {
+  background: #D6C3A5;
+}
+
+.paper-panel input[type="range"].wadi-slider::-moz-range-track {
+  background: #D6C3A5;
+}
+
+/* Clean custom scrollbar inside panels */
+.wadi-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #B89E7A transparent;
+}
+
+.wadi-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.wadi-scroll::-webkit-scrollbar-thumb {
+  background: #B89E7A;
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
